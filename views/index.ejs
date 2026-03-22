@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Free Resources — Buy Me a Chai</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <!-- QR code library (no build step needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+
+  <main>
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header>
+      <span class="badge">100% Free · 0% Coaching Mafia</span>
+      <h1>UPSC Free Resources</h1>
+      <p class="tagline">
+        Because apparently memorising 200 years of British oppression
+        <em>wasn't</em> enough — now we need to do it for free.
+      </p>
+    </header>
+
+    <!-- ── Sarcastic perks strip ──────────────────────────── -->
+
+    <!-- ── Divider ─────────────────────────────────────────── -->
+    <div class="divider">
+      <span>Keep the lights on</span>
+    </div>
+
+    <!-- ── Donation form ──────────────────────────────────── -->
+    <section class="card">
+      <p class="card-note">
+        No pressure. Even ₹10 buys me a cutting chai and the will to upload
+        the next batch of notes at 2 AM.
+      </p>
+
+      <div class="field">
+        <label for="amount">Amount (₹)</label>
+        <input
+          id="amount"
+          type="number"
+          min="1"
+          placeholder="e.g. 49"
+        />
+      </div>
+
+      <div class="field">
+        <label for="note">A kind word (optional)</label>
+        <input
+          id="note"
+          type="text"
+          maxlength="100"
+          placeholder="e.g. Cleared Prelims, you legend!"
+        />
+      </div>
+
+      <div class="actions">
+        <button id="btn-qr" class="btn btn-outline" onclick="showQR()">
+          📷 Pay via QR
+        </button>
+        <button id="btn-direct" class="btn btn-solid" onclick="payDirect()">
+          ⚡ Pay Directly
+        </button>
+      </div>
+
+      <!-- QR output area -->
+      <div id="qr-area" class="qr-area hidden">
+        <p class="qr-label">Scan with any UPI app</p>
+        <canvas id="qr-canvas"></canvas>
+        <p class="qr-upi-id" id="qr-upi-text"></p>
+      </div>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer>
+      <p>
+        Made with ☕ (Horlicks inside the cup) &amp; mild existential dread by someone who chose
+        UPSC over a real job.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // ── Fetch UPI details from backend ────────────────────────────────────
+    let upiId = "";
+    let payeeName = "";
+
+    fetch("/api/upi-details")
+      .then(r => r.json())
+      .then(data => {
+        upiId = data.upiId;
+        payeeName = data.payeeName;
+      });
+
+    // ── Build a UPI deep-link ─────────────────────────────────────────────
+    function buildUPILink() {
+      const amount = document.getElementById("amount").value.trim();
+      const note   = document.getElementById("note").value.trim();
+
+      if (!amount || isNaN(amount) || Number(amount) <= 0) {
+        alert("Please enter a valid amount.");
+        return null;
+      }
+
+      const params = new URLSearchParams({
+        pa: upiId,
+        pn: payeeName,
+        am: parseFloat(amount).toFixed(2),
+        cu: "INR",
+      });
+
+      if (note) params.set("tn", note);
+
+      return `upi://pay?${params.toString()}`;
+    }
+
+    // ── Show QR ───────────────────────────────────────────────────────────
+    function showQR() {
+      const link = buildUPILink();
+      if (!link) return;
+
+      const qrArea   = document.getElementById("qr-area");
+      const canvas   = document.getElementById("qr-canvas");
+      const upiText  = document.getElementById("qr-upi-text");
+
+      QRCode.toCanvas(canvas, link, { width: 220, margin: 2 }, err => {
+        if (err) { alert("Could not generate QR. Try the direct link."); return; }
+        upiText.textContent = upiId;
+        qrArea.classList.remove("hidden");
+        qrArea.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    // ── Pay Directly ──────────────────────────────────────────────────────
+    function payDirect() {
+      const link = buildUPILink();
+      if (!link) return;
+      window.location.href = link;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+/* ── Reset & base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f7f5f0;
+  --surface:   #ffffff;
+  --border:    #e0dbd0;
+  --ink:       #1a1a18;
+  --ink-muted: #6b6860;
+  --accent:    #c4470a;       /* a warm saffron-brick — very India */
+  --accent-bg: #fdf0ea;
+  --radius:    10px;
+  --max-w:     520px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Georgia", serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem 4rem;
+}
+
+main {
+  width: 100%;
+  max-width: var(--max-w);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.badge {
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid #f0c8b0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  font-weight: normal;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.tagline {
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  max-width: 400px;
+}
+
+.tagline em {
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* ── Perks strip ────────────────────────────────────────────────────────── */
+.perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.perks li {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card-note {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  border-left: 3px solid var(--accent);
+  padding-left: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ── Form fields ────────────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.82rem;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Georgia", serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+input::placeholder {
+  color: #b5b0a5;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.btn {
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  font-family: "Georgia", serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-solid {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-solid:hover {
+  background: #a83a07;
+}
+
+/* ── QR area ────────────────────────────────────────────────────────────── */
+.qr-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.qr-area.hidden { display: none; }
+
+.qr-label {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#qr-canvas {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.qr-upi-id {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .actions { grid-template-columns: 1fr; }
+}
