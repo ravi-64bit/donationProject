@@ -1,0 +1,289 @@
+/* ── Reset & base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* classic teletext / CGA palette — flat, no gradients, no shadows */
+  --bg:        #000000;
+  --surface:   #000000;
+  --border:    #ffffff;
+  --ink:       #ffffff;
+  --ink-muted: #55ffff;       /* cyan */
+  --accent:    #ffff00;       /* yellow */
+  --accent-2:  #ff00ff;       /* magenta */
+  --accent-3:  #00ff00;       /* green */
+  --accent-4:  #ff0000;       /* red */
+  --accent-bg: #0000aa;       /* teletext blue block */
+  --radius:    0px;
+  --max-w:     520px;
+  --cell:      2px;           /* faux character-cell unit */
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Courier New", "Lucida Console", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem 4rem;
+  /* faint scanlines, like a CRT */
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+main {
+  width: 100%;
+  max-width: var(--max-w);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.badge {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--accent-3);
+  border: none;
+  padding: 0.3rem 0.9rem;
+  border-radius: 0;
+}
+
+.badge::before { content: "\2588 "; }
+.badge::after { content: " \2588"; }
+
+h1 {
+  font-family: "Courier New", monospace;
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-bg);
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border: 4px double var(--ink);
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  max-width: 420px;
+}
+
+.tagline em {
+  font-style: normal;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* ── Perks strip ────────────────────────────────────────────────────────── */
+.perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.perks li {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.perks li::before {
+  content: "\25A0 ";
+  color: var(--accent-4);
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--ink-muted);
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 4px double var(--ink);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.card-note {
+  font-size: 0.86rem;
+  color: var(--accent-3);
+  border-left: 3px solid var(--accent-3);
+  padding-left: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ── Form fields ────────────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.78rem;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+label::before { content: "> "; }
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: #000;
+  color: var(--accent-3);
+  font-family: "Courier New", monospace;
+  font-size: 1rem;
+  outline: none;
+  caret-color: var(--accent-3);
+}
+
+input:focus {
+  border-color: var(--accent);
+  background: #001100;
+}
+
+input::placeholder {
+  color: #338833;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.btn {
+  padding: 0.65rem 1rem;
+  border-radius: 0;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+}
+
+.btn-outline {
+  background: #000;
+  border-color: var(--ink-muted);
+  color: var(--ink-muted);
+}
+
+.btn-outline:hover {
+  background: var(--ink-muted);
+  color: #000;
+}
+
+.btn-solid {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+.btn-solid:hover {
+  background: #000;
+  color: var(--accent);
+}
+
+/* ── QR area ────────────────────────────────────────────────────────────── */
+.qr-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.4rem;
+}
+
+.qr-area.hidden { display: none; }
+
+.qr-label {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#qr-canvas {
+  border-radius: 0;
+  border: 4px double var(--ink);
+}
+
+.qr-upi-id {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--accent-3);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  font-size: 0.78rem;
+  font-family: "Courier New", monospace;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+footer::before { content: "-- "; }
+footer::after { content: " --"; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .actions { grid-template-columns: 1fr; }
+}
